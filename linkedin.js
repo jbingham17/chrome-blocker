@@ -1,15 +1,25 @@
 // LinkedIn Content Blocker
-// Blocks only the home feed while allowing profiles, posts, and other pages
+// Allowlist approach: only individual posts/articles (plus login, settings,
+// and messaging) can be viewed. The feed, profiles, activity pages, company
+// pages, search, notifications, jobs, etc. are all blocked.
 
 (function() {
   'use strict';
 
-  // Check if on the home feed page
+  // Paths that stay usable. Everything else is blocked.
+  const ALLOWED = [
+    /^\/posts\/[^/]+/i,                   // a single post
+    /^\/feed\/update\/[^/]+/i,            // a single post (feed permalink)
+    /^\/embed\/feed\/update\/[^/]+/i,
+    /^\/pulse\/[^/]+/i,                   // a single article
+    /^\/messaging\b/i,                    // DMs
+    /^\/(login|logout|signup|checkpoint|uas|authwall)\b/i,
+    /^\/(mypreferences|psettings|settings)\b/i,
+  ];
+
   function isBlockedPage() {
-    const path = window.location.pathname.toLowerCase();
-    if (path === '/feed' || path === '/feed/' || path.startsWith('/feed?')) return true;
-    if (path === '/' || path === '') return true;
-    return false;
+    const path = window.location.pathname;
+    return !ALLOWED.some((re) => re.test(path));
   }
 
   const BLOCKER_ID = 'linkedin-blocker-overlay';
@@ -43,11 +53,11 @@
         box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         max-width: 400px;
       ">
-        <div style="font-size: 24px; margin-bottom: 16px; color: #0a66c2;">LinkedIn Feed Blocked</div>
-        <div style="font-size: 20px; color: #666; margin-bottom: 20px;">The home feed is blocked to help you stay focused.</div>
+        <div style="font-size: 24px; margin-bottom: 16px; color: #0a66c2;">Page Blocked</div>
+        <div style="font-size: 20px; color: #666; margin-bottom: 20px;">The feed, profiles, and search are blocked to help you stay focused.</div>
         <div style="font-size: 14px; color: #666;">
-          You can still access:<br>
-          <span style="color: #0a66c2;">Profiles, Posts, Jobs, Messages, Notifications, and Search</span>
+          You can still open:<br>
+          <span style="color: #0a66c2;">Direct links to individual posts and Messaging</span>
         </div>
       </div>
     `;

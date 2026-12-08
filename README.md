@@ -5,8 +5,7 @@ A Chrome extension that blocks distracting content on social media sites while k
 ## Supported Sites
 
 ### Instagram
-- Blocks main feed, stories, reels, and DMs
-- Allows access to search and user profiles
+- Completely blocks the entire site
 
 ### YouTube
 - Hides homepage feed, recommendations sidebar, and Shorts
@@ -26,8 +25,8 @@ A Chrome extension that blocks distracting content on social media sites while k
 - Keeps only Explore and Profile accessible
 
 ### LinkedIn
-- Blocks the main feed
-- Allows access to profiles, posts, jobs, messages, notifications, and search
+- Blocks every page except individual posts/articles and Messaging: feed, profiles, activity, company pages, search, notifications, jobs
+- Disables scrolling everywhere
 
 ### TikTok
 - Completely blocks the entire site

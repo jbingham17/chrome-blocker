@@ -9,9 +9,13 @@
     '/user-quizzes/1314339/bodies-of-water-on-the-world-map'
   ];
 
+  // Allow quiz pages whose slug contains "war", "ww2", or "wwii" as a whole token
+  // (e.g. /quizzes/world-war-2-leaders, /user-quizzes/123/ww2-battles, /quizzes/wwii-generals)
+  const allowedSlugPattern = /\/(quizzes|user-quizzes)\/(?:\d+\/)?[a-z0-9-]*(?:^|-)(war|ww2|wwii)(?:-|$)/i;
+
   // Check if current path is allowed
   const currentPath = window.location.pathname;
-  if (allowedPaths.some(path => currentPath.startsWith(path))) {
+  if (allowedPaths.some(path => currentPath.startsWith(path)) || allowedSlugPattern.test(currentPath)) {
     // Remove the blocking CSS by injecting override styles
     const style = document.createElement('style');
     style.textContent = `

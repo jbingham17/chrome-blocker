@@ -3,3 +3,9 @@
 
 /* These selectors only affect feed-specific elements that won't appear on profiles */
 /* The JS file handles hiding the main content area only on /feed pages */
+
+/* No scrolling anywhere */
+html, body {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}

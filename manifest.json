@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SigNile",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Blocks distracting content on social media sites while keeping essential features",
   "icons": {
     "16": "icons/icon16.png",
@@ -49,7 +49,7 @@
     {
       "matches": ["*://*.linkedin.com/*", "*://linkedin.com/*"],
       "css": ["linkedin.css"],
-      "js": ["linkedin.js"],
+      "js": ["noscroll.js", "linkedin.js"],
       "run_at": "document_start"
     },
     {
