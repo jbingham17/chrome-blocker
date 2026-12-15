@@ -1,14 +1,15 @@
-/* X/Twitter Content Blocker - Hide the home timeline and the right sidebar */
-/* x.js sets data-signile-x-home on <html> only while the home screen is showing */
+/* X/Twitter Content Blocker - Hide the home timeline, Explore, and the right sidebar */
+/* x.js sets data-signile-x-blocked on <html> to "home" or "explore" only while
+   that page is showing */
 
 /* Right sidebar (trends, who to follow) - hidden on every page */
 [data-testid="sidebarColumn"] {
   display: none !important;
 }
 
-/* Home screen: blank the timeline column. The left navigation and the post
+/* Home screen and Explore: blank the main column. The left navigation and the post
    composer dialog live outside this column, so they keep working. */
-html[data-signile-x-home] [data-testid="primaryColumn"] {
+html[data-signile-x-blocked] [data-testid="primaryColumn"] {
   position: relative !important;
   height: 100vh !important;
   min-height: 0 !important;
@@ -16,11 +17,11 @@ html[data-signile-x-home] [data-testid="primaryColumn"] {
 }
 
 /* visibility (not display) keeps the layout intact for X's virtualized list */
-html[data-signile-x-home] [data-testid="primaryColumn"] * {
+html[data-signile-x-blocked] [data-testid="primaryColumn"] * {
   visibility: hidden !important;
 }
 
-html[data-signile-x-home] [data-testid="primaryColumn"]::before {
+html[data-signile-x-blocked] [data-testid="primaryColumn"]::before {
   content: "Home feed is blocked";
   position: absolute;
   top: 0;
@@ -33,4 +34,8 @@ html[data-signile-x-home] [data-testid="primaryColumn"]::before {
   color: #71767b;
   font-size: 20px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html[data-signile-x-blocked="explore"] [data-testid="primaryColumn"]::before {
+  content: "Explore is blocked";
 }
