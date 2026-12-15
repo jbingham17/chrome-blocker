@@ -1,31 +1,36 @@
-/* X/Twitter Content Blocker - Hide right sidebar, show only Explore and Profile in nav */
+/* X/Twitter Content Blocker - Hide the home timeline and the right sidebar */
+/* x.js sets data-signile-x-home on <html> only while the home screen is showing */
 
-/* Hide the entire right sidebar column */
+/* Right sidebar (trends, who to follow) - hidden on every page */
 [data-testid="sidebarColumn"] {
   display: none !important;
 }
 
-/* Hide navigation items - keep only Explore and Profile */
-a[href="/home"],
-a[href="/i/connect_people"],
-a[href="/i/grok"],
-a[href$="/communities"],
-a[href="/notifications"],
-a[href="/messages"],
-a[href="/i/bookmarks"],
-a[href="/i/lists"],
-a[href$="/lists"],
-a[href="/i/premium_sign_up"],
-a[href="/i/verified-choose"],
-[data-testid="AppTabBar_Home_Link"],
-[data-testid="AppTabBar_Notifications_Link"],
-[data-testid="AppTabBar_DirectMessage_Link"],
-[data-testid="AppTabBar_Grok_Link"],
-[data-testid="AppTabBar_Communities_Link"],
-[data-testid="AppTabBar_More_Menu"],
-a[aria-label="Lists"],
-a[aria-label="Bookmarks"],
-a[aria-label="Premium"],
-a[data-testid="SideNav_NewTweet_Button"] {
-  display: none !important;
+/* Home screen: blank the timeline column. The left navigation and the post
+   composer dialog live outside this column, so they keep working. */
+html[data-signile-x-home] [data-testid="primaryColumn"] {
+  position: relative !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* visibility (not display) keeps the layout intact for X's virtualized list */
+html[data-signile-x-home] [data-testid="primaryColumn"] * {
+  visibility: hidden !important;
+}
+
+html[data-signile-x-home] [data-testid="primaryColumn"]::before {
+  content: "Home feed is blocked";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #71767b;
+  font-size: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
